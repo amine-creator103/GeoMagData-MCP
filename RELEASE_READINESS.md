@@ -1,8 +1,9 @@
 # Release readiness
 
 **READY_WITH_DOCUMENTED_LIMITATIONS** for the audited local stdio source and
-package scope. The commit, public GitHub repository, remote settings and
-GitHub Actions verification are blocked on a confirmed Git author.
+package scope. The initial audited commit was published to the public
+repository on `main`. GitHub settings and hosted results are recorded
+in the GitHub security status report.
 
 | Gate | Status |
 | --- | --- |
@@ -12,13 +13,13 @@ GitHub Actions verification are blocked on a confirmed Git author.
 | Science | Verified against independent numerical and live CSV references in the documented scope. |
 | Dependency and code security | Local advisory queries and SAST completed. Runtime SBOM and local secret checks recorded. |
 | Packaging and tests | Verified build and clean-install evidence in the test report. |
-| GitHub settings and Actions | BLOCKED. No public repository or published commit has been created. |
+| GitHub settings and Actions | Public `main` verified. CI and the hosted audit passed on the initial audited commit. |
 
 [Audit report](AUDIT_REPORT.md) · [Test report](TEST_REPORT.md) ·
 [GitHub security status](GITHUB_SECURITY_STATUS.md)
 
-The application ships local stdio only. Platform claims in this audit are
-limited to executed Linux runs. Source publication, package registry listing
+The application ships local stdio only. The independent audit evidence was gathered on Linux. Hosted CI also
+executed the Windows and macOS matrix entries successfully. Source publication, package registry listing
 and hosting are separate operations. MIT, provenance review, and automated
 checks apply within their documented scope. Copyright title, vulnerability
 absence, certification and sponsorship or subscription eligibility remain

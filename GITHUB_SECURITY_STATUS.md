@@ -1,34 +1,31 @@
 # GitHub security status
 
-Target [amine-creator103/GeoMagData-MCP](https://github.com/amine-creator103/GeoMagData-MCP).
-On 2026-12-06, GitHub CLI authenticated as `amine-creator103`. Exact repository
-lookup returned `Could not resolve to a Repository`. The local branch is
-`main`, with an unborn HEAD and no configured Git author. Before and after
-states are unavailable for repository controls. The publishing gate has made
-no remote mutations.
+[GeoMagData-MCP](https://github.com/amine-creator103/GeoMagData-MCP) is public.
+The default branch is `main`. GitHub and `git ls-remote` independently
+reported the initial audited release commit as
+`010a4a8835ce366855fdaac1806507310933c122`. GitHub recognized the
+[MIT license](https://github.com/amine-creator103/GeoMagData-MCP/blob/main/LICENSE).
 
-| Control | Status | Repository-specific read-back and fallback after publication |
-| --- | --- | --- |
-| Dependency graph | BLOCKED | Confirm under **Settings → Code security and analysis → Dependency graph**. Verify the Python dependency graph, including uv support. |
-| Dependabot alerts | BLOCKED | Enable with the documented repository vulnerability-alerts endpoint and read it back. UI is in **Code security and analysis → Dependabot alerts**. |
-| Dependabot security updates | BLOCKED | Enable automated security fixes and verify settings. The version-update file for uv and GitHub Actions is **CONFIGURED_PENDING**. |
-| Dependency review | CONFIGURED_PENDING | Pinned public-repository PR workflow is staged. Verify on the first eligible PR and compare the check name. |
-| Secret scanning and push protection | BLOCKED | Read repository `security_and_analysis` and verify scanning and push protection. Use **Code security and analysis → Secret scanning** if the API lacks the relevant fields. |
-| Generic pattern scanning and validity checks | BLOCKED | Inspect eligibility and the actual free controls under **Secret scanning**. Enable the supported subset with read-back. |
-| Private vulnerability reporting | BLOCKED | Enable with the repository `private-vulnerability-reporting` endpoint and verify through GET and the Security tab. |
-| CodeQL default setup | BLOCKED | Configure Python through `repos/{owner}/{repo}/code-scanning/default-setup`, read it back, then verify the first analysis. Bandit ran locally. |
-| Actions permissions | BLOCKED | Read repository Actions permissions and workflow permissions. Apply read-only default `GITHUB_TOKEN` and disable Actions approval or creation of pull requests unless an existing required workflow needs it. Use **Settings → Actions → General** if needed. |
-| Branch protection and rulesets | BLOCKED | Read main branch protection and rulesets after initial publication. Require PRs and observed successful core and package checks by their actual job names, block force pushes and deletions, and preserve stronger existing controls. Avoid external reviewers or owner lockout. |
-| Optional paid features, signing, merge queue and publication attestations | NOT_APPLICABLE | No paid product, release, or signing identity was requested. Reassess owner prerequisites before any restrictive change. |
+| Control | Publication status and read-back |
+| --- | --- |
+| Dependency graph | **Enabled and verified.** GitHub exported an SBOM with 112 package records. The hosted uv graph update succeeded. |
+| Dependabot alerts and security updates | **Enabled and verified.** The alerts status endpoint returned HTTP 204 and automated security fixes reported `enabled: true`, `paused: false`. |
+| Dependabot version updates | The uv and GitHub Actions configuration is published and GitHub scheduled both ecosystems. |
+| Dependency review | A SHA-pinned workflow is configured for pull requests. It is outside the push event checks. |
+| Secret scanning and push protection | **Enabled and verified.** Both statuses read back as `enabled`. |
+| Generic secret patterns and partner validity checks | GitHub read-back remained `disabled`. The documented eligibility for those extra controls requires organization or enterprise Secret Protection. |
+| Private vulnerability reporting | **Enabled and verified.** The reporting status endpoint returned `enabled: true`. |
+| CodeQL | Default setup for Python completed with zero results on the initial commit. A configuration update requested Actions workflow analysis as well. |
+| Actions permissions | **Verified.** The default workflow token is read-only, workflow PR approval is disabled, and full-length action SHA pinning is required. |
+| Main branch protection | The release policy calls for pull requests, observed successful CI checks, and blocked force pushes and deletions. The live branch settings are the source of truth for enforcement. |
 
-GitHub documents free public-repository eligibility for relevant controls.
-Eligibility alone does not show that a particular setting is effective.
-The [Security tab](https://github.com/amine-creator103/GeoMagData-MCP/security)
-and [Actions tab](https://github.com/amine-creator103/GeoMagData-MCP/actions)
-are prospective target URLs. There is no published SHA, PR or run URL for
-this audit.
+Publication checks on the initial audited commit:
 
-[GitHub security quickstart](https://docs.github.com/en/code-security/getting-started/quickstart-for-securing-your-repository) ·
-[Repositories REST API](https://docs.github.com/en/rest/repos/repos) ·
-[Actions permissions API](https://docs.github.com/en/rest/actions/permissions) ·
-[Branch protection API](https://docs.github.com/en/rest/branches/branch-protection)
+- [CI](https://github.com/amine-creator103/GeoMagData-MCP/actions/runs/47701254704) succeeded across Linux, Windows and macOS and verified packaging.
+- [License and dependency audit](https://github.com/amine-creator103/GeoMagData-MCP/actions/runs/47701254756) succeeded.
+- [Dependency graph update](https://github.com/amine-creator103/GeoMagData-MCP/actions/runs/47701277013) succeeded for uv.
+- [CodeQL Python analysis](https://github.com/amine-creator103/GeoMagData-MCP/actions/runs/47701298314) succeeded with zero results. The [configuration update for Python and Actions](https://github.com/amine-creator103/GeoMagData-MCP/actions/runs/47701529367) runs separately.
+
+[Repository security](https://github.com/amine-creator103/GeoMagData-MCP/security) ·
+[GitHub Actions](https://github.com/amine-creator103/GeoMagData-MCP/actions) ·
+[GitHub security feature eligibility](https://docs.github.com/en/code-security/getting-started/github-security-features)

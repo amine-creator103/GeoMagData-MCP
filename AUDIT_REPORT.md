@@ -20,7 +20,7 @@ identifier or CVSS rating was assigned to a project finding.
 | SEC-04 | Low | Export protected ASCII formula prefixes only. Python configuration could express invalid resource limits. | Add full-width prefix handling for text CSV cells and reject invalid startup settings. Unit regressions verify both. |
 | SCI-01 | Medium | Scaling around zero distorted variation at high baselines. Baseline code computed standard deviation and MAD of approximately 1.110223 for the representable samples 10¹⁶ and 10¹⁶ + 2, where both are 1. | Center dispersion and spectral inputs, and compute quantiles and MAD relative to a representative offset. A regression demonstrates population standard deviation and MAD of 1 and sample standard deviation of √2. Live CSV remained in agreement. |
 | COM-01 | Low | Project notices, file-level SPDX mappings, dependency provenance and specific usage terms were incomplete. | Checked MIT text and installed license metadata, added REUSE annotations, a validated SBOM, package NOTICE, and WDC data-rights scope. The project license grants only the rights the licensor can grant. |
-| OPS-01 | Pending | Account verified, but the repository is absent and Git has no configured author. | Local audit and CI configuration are ready for the verified author. GitHub settings, exact SHA, public visibility and remote checks remain unverified. |
+| OPS-01 | Resolved for publication | Git author setup initially blocked the first commit. | The approved repository-local identity was configured and the public initial commit was verified. See the GitHub status report for hosted checks and controls. |
 
 ## Evidence
 
@@ -61,7 +61,7 @@ Git-ignored. See the final test report for scan counts and exact scope.
 | 08 Dependencies/build | All-platform lock pins and actual installed packages audited; CycloneDX runtime inventory validated. |
 | 09 Science | Analytic and independent live CSV cases verified; dispersion defect corrected. |
 | 10 Verification | Full regression, packaging and performance evidence in the test report. |
-| 11 CI policy | Read-only, pinned CI, scheduled advisory and license checks, dependency review and Dependabot configured. Hosted job execution is pending. |
-| 12 GitHub settings | Verified account and absent target. Repository mutations and read-back blocked before publication. |
+| 11 CI policy | Read-only, pinned CI, scheduled advisory and license checks, dependency review and Dependabot configured. Hosted CI and the audit workflow passed on the initial audited commit. |
+| 12 GitHub settings | Published repository controls configured and checked. See the GitHub status report. |
 | 13 Release gate | Scope, findings, local checks and release verdict documented. |
-| 14 Publication | Blocked on a confirmed Git author. No published SHA or Actions run. |
+| 14 Publication | Published to the authorized public repository. The initial SHA and hosted results appear in the GitHub status report. |

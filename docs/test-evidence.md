@@ -63,6 +63,6 @@ MCP statistical mean, with absolute difference **0.0 nT** against a
 }
 ```
 
-GitHub workflow YAML was parsed locally. The exact GitHub account was
-verified, and the repository lookup found no existing target. The local Git
-author is unset, so there is no commit or associated GitHub Actions run.
+This is the pre-publication record. The repository was subsequently created
+under the verified account and hosted CI passed for the initial audited
+commit. See the GitHub security status report in the repository root.

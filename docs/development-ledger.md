@@ -14,7 +14,7 @@
 | 10 Performance | [Seeded computation and transport measurements](performance.md), and upstream limit tests. |
 | 11 Community | README, contribution and security policies, citation metadata, issue templates and docs site. |
 | 12 Release gate | Fresh environment and distribution checks, audit, limitations and decision in the root release readiness report. |
-| 13 Publication | GitHub account verified as `amine-creator103`; repository lookup returned absent. Publication requires the confirmed Git author and a verified commit. |
+| 13 Publication | The confirmed Git author was configured locally. The authorized public repository, initial commit on `main`, and hosted CI were verified. |
 
 The command sandbox could not resolve network endpoints and timed out on
 stdio subprocess initialization. Narrowly scoped external runs allowed

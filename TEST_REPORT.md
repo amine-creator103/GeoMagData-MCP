@@ -51,6 +51,6 @@ Measurement values were excluded from the repository.
 | `geomagdata_mcp-0.1.0-py3-none-any.whl` | `3f99f2dca04495ddc07f5f8755da99cf62e0ee0d06d4d824ccef95857edafdc6` |
 | `geomagdata_mcp-0.1.0.tar.gz` | `a9e70165c22205079220c57e700717f478c23842c3f4001cab8c4eaece52e6ca` |
 
-Hosted GitHub Actions, GitHub security settings, and macOS and Windows
-execution remain unverified. The target repository was absent at lookup
-and there is no local or remote commit SHA. See [GitHub status](GITHUB_SECURITY_STATUS.md).
+This report records the local audit artifacts for the initial audited commit.
+After publication, hosted CI also passed on Windows and macOS. See
+[GitHub status](GITHUB_SECURITY_STATUS.md) for the initial release SHA and run URLs.
