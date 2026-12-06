@@ -1,0 +1,12 @@
+GeoMagData MCP is an independent project.
+
+Public observations and station metadata are retrieved from the World Data
+Centre for Geomagnetism, Edinburgh, operated by the British Geological Survey.
+Credit the relevant observatory and supplier when using results. Consult the
+dataset's acknowledgement link and https://wdc.bgs.ac.uk/usage.
+
+The official MCP Python SDK is used as a dependency. Package names and provider
+names identify interoperability. They do not imply affiliation or endorsement.
+
+The repository's measurements used by default tests and examples are synthetic.
+Dependency distributions retain their own notices and license terms.

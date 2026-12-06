@@ -1,0 +1,19 @@
+site_name: GeoMagData MCP
+repo_url: https://github.com/amine-creator103/GeoMagData-MCP
+strict: true
+nav:
+  - Overview: index.md
+  - Client setup: clients.md
+  - Tool reference: tools.md
+  - Architecture: architecture.md
+  - API contract: api-contract.md
+  - Sources: sources.md
+  - Scientific validation: scientific-validation.md
+  - Performance: performance.md
+  - Test evidence: test-evidence.md
+  - Development ledger: development-ledger.md
+  - Threat model: security/THREAT_MODEL.md
+  - MCP conformance: security/MCP_CONFORMANCE.md
+  - Dependency audit: security/DEPENDENCY_AUDIT.md
+  - File provenance: compliance/FILE_PROVENANCE.md
+  - Dependency licenses: compliance/dependency-licenses.md

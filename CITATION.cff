@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: Cite this software and acknowledge upstream geomagnetic data sources separately.
+type: software
+title: GeoMagData MCP
+authors:
+  - name: GeoMagData MCP contributors
+repository-code: https://github.com/amine-creator103/GeoMagData-MCP
+license: MIT
+version: 0.1.0

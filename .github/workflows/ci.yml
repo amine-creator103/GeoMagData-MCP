@@ -1,0 +1,68 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.12", extras: "--all-extras"}
+          - {os: ubuntu-latest, python: "3.13", extras: ""}
+          - {os: ubuntu-latest, python: "3.14", extras: "--all-extras"}
+          - {os: macos-latest, python: "3.14", extras: "--all-extras"}
+          - {os: windows-latest, python: "3.12", extras: "--all-extras"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync --locked --python ${{ matrix.python }} ${{ matrix.extras }}
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest --cov --cov-report=term-missing
+      - run: uv run --no-sync mkdocs build --strict
+      - if: runner.os == 'Linux'
+        run: uv run --no-sync bandit -r src -ll
+      - if: runner.os == 'Linux'
+        run: uv run --no-sync python scripts/scan_secrets.py
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync --locked --python 3.12 --group build
+      - run: uv run --no-sync python -m build --no-isolation
+      - run: uv run --no-sync twine check --strict dist/*
+      - run: uv run --no-sync python scripts/verify_artifacts.py
+      - name: Test the installed wheel in a fresh environment
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/geomag-wheel
+        run: |
+          uv sync --locked --python 3.12 --all-extras --no-install-project
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps dist/*.whl
+          "$UV_PROJECT_ENVIRONMENT/bin/geomagdata-mcp" --version
+          PATH="$UV_PROJECT_ENVIRONMENT/bin:$PATH" "$UV_PROJECT_ENVIRONMENT/bin/python" scripts/smoke.py
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -m pytest -q
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -m examples.offline

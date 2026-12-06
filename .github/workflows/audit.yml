@@ -1,0 +1,32 @@
+name: License and dependency audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '38 3 * * 2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: license-dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync --locked --python 3.12 --all-extras --all-groups --no-install-project
+      - run: .venv/bin/reuse lint
+      - run: .venv/bin/python scripts/scan_secrets.py
+      - run: .venv/bin/pip-audit --local --strict --progress-spinner off
