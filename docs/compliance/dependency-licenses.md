@@ -28,7 +28,7 @@ Count shows license and notice file entries in the installed distribution metada
 | [h11](https://pypi.org/project/h11/0.16.0/) | 0.16.0 | MIT | 1 |
 | [hatchling](https://pypi.org/project/hatchling/1.33.0/) | 1.33.0 | MIT | 1 |
 | [httpcore](https://pypi.org/project/httpcore/1.0.9/) | 1.0.9 | BSD-3-Clause | 1 |
-| [httpx](https://pypi.org/project/httpx/0.28.1/) | 0.28.1 | BSD-3-Clause | 1 |
+| [httpx](https://pypi.org/project/httpx/0.29.0/) | 0.29.0 | BSD-3-Clause | 1 |
 | [httpx-sse](https://pypi.org/project/httpx-sse/0.4.3/) | 0.4.3 | MIT | 1 |
 | [hypothesis](https://pypi.org/project/hypothesis/6.170.29/) | 6.170.29 | MPL-2.0 | 1 |
 | [id](https://pypi.org/project/id/1.6.1/) | 1.6.1 | Apache Software License | 1 |

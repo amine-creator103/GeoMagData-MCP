@@ -366,7 +366,7 @@
       "version": "1.0.9"
     },
     {
-      "bom-ref": "httpx==0.28.1",
+      "bom-ref": "httpx==0.29.0",
       "description": "The next generation HTTP client.",
       "externalReferences": [
         {
@@ -405,9 +405,9 @@
         }
       ],
       "name": "httpx",
-      "purl": "pkg:pypi/httpx@0.28.1",
+      "purl": "pkg:pypi/httpx@0.29.0",
       "type": "library",
-      "version": "0.28.1"
+      "version": "0.29.0"
     },
     {
       "bom-ref": "httpx-sse==0.4.3",
@@ -1275,7 +1275,7 @@
         "httpcore==1.0.9",
         "idna==3.21"
       ],
-      "ref": "httpx==0.28.1"
+      "ref": "httpx==0.29.0"
     },
     {
       "ref": "idna==3.21"
@@ -1301,7 +1301,7 @@
         "PyJWT==2.15.1",
         "anyio==4.16.0",
         "httpx-sse==0.4.3",
-        "httpx==0.28.1",
+        "httpx==0.29.0",
         "jsonschema==4.26.0",
         "pydantic-settings==2.16.4",
         "pydantic==2.14.4",
@@ -1365,7 +1365,7 @@
     {
       "dependsOn": [
         "anyio==4.16.0",
-        "httpx==0.28.1",
+        "httpx==0.29.0",
         "mcp==1.30.0",
         "numpy==2.5.5",
         "pydantic==2.14.4",
@@ -1396,7 +1396,7 @@
     {
       "dependsOn": [
         "anyio==4.16.0",
-        "httpx==0.28.1",
+        "httpx==0.29.0",
         "python-multipart==0.0.34",
         "typing_extensions==4.16.0"
       ],
